@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>達成しました！</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: sans-serif; background: #f4fafc; color: #333; }
+        .container { width: 90%; max-width: 430px; margin: 0 auto; padding: 30px 0 100px; }
+
+        .hero { text-align: center; }
+        .hero-icon { font-size: 44px; }
+        .hero h1 { font-size: 24px; margin: 8px 0 4px; }
+        .hero p { color: #777; font-size: 14px; margin: 0 0 18px; }
+
+        /* 目標（▼で開く） */
+        details { background: #d9eef5; border-radius: 12px; padding: 12px 14px; }
+        summary { font-weight: bold; cursor: pointer; text-align: center; list-style: none; }
+        summary::-webkit-details-marker { display: none; }
+        .done-date { font-size: 12px; color: #3f87a3; text-align: center; margin-top: 4px; }
+        .goal-desc { font-size: 13px; color: #555; margin: 10px 0 0; }
+
+        h2 { font-size: 15px; margin: 24px 0 8px; }
+
+        /* 積み重ねた一歩 */
+        .done-step { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
+        .done-step small { display: block; color: #3f87a3; font-size: 12px; }
+        .star { background: #bfe6f2; color: #3f87a3; border-radius: 8px; padding: 4px 12px; font-size: 13px; }
+
+        /* メモ */
+        textarea { width: 100%; height: 90px; padding: 10px; border: 1px solid #ccc; border-radius: 10px; font-size: 14px; }
+        .save-btn { width: 100%; margin-top: 10px; padding: 12px; border: none; border-radius: 10px;
+                    background: #7cc8dc; color: #1f4a57; font-size: 15px; cursor: pointer; }
+        .saved { background: #bfe6f2; color: #1f4a57; border-radius: 10px; padding: 10px; margin-top: 10px; text-align: center; font-size: 14px; }
+
+        /* 他の目標 */
+        .other-goal { display: block; border: 1px solid #333; border-radius: 10px; padding: 10px; margin-bottom: 10px;
+                      text-align: center; color: #333; text-decoration: none; background: white; }
+        .other-goal small { display: block; color: #777; font-size: 12px; }
+        .add-goal { display: block; border: 1px solid #7cc8dc; border-radius: 10px; padding: 12px;
+                    text-align: center; color: #3f87a3; text-decoration: none; background: white; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: white;
+                      border-top: 1px solid #ddd; display: flex; justify-content: space-around; align-items: center; }
+        .nav-item { text-align: center; font-size: 12px; color: #555; }
+        .nav-icon { display: block; font-size: 25px; margin-bottom: 3px; }
+    </style>
+</head>
+<body>
+<main class="container">
+
+    <div class="hero">
+        <div class="hero-icon">🎊</div>
+        <h1>達成しました！</h1>
+        <p>目標達成おめでとう 🎉</p>
+    </div>
+
+    <details>
+        <summary>{{ goal.title }} ▼</summary>
+        <div class="done-date">✅ 達成日：{{ goal.completed_at|date:"Y年n月j日" }}</div>
+        <p class="goal-desc">{{ goal.description }}</p>
+    </details>
+
+    <h2>👣 積み重ねた一歩</h2>
+    {% for step in steps %}
+    <div class="done-step">
+        <div>
+            {{ step.content }}
+            <small>✅ 達成日：{{ step.completed_at|date:"Y年n月j日" }}</small>
+        </div>
+        <span class="star">★{{ step.difficulty }}</span>
+    </div>
+    {% endfor %}
+
+    <h2>✏️ 振り返りメモ</h2>
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="memo" placeholder="目標について、感じたことや工夫したことなど…">{{ goal.memo|default:"" }}</textarea>
+        {% if saved %}
+            <div class="saved">✔ 保存しました！</div>
+        {% else %}
+            <button type="submit" class="save-btn">📝 メモを保存</button>
+        {% endif %}
+    </form>
+
+    <h2>📌 他の進行中の目標を選択</h2>
+    {% for g in other_goals %}
+        <a href="#" class="other-goal">{{ g.title }}<small>進捗中</small></a>
+    {% endfor %}
+    <a href="#" class="add-goal">＋新しい目標を追加</a>
+
+</main>
+
+<nav class="bottom-nav">
+    <div class="nav-item"><span class="nav-icon">🏠</span>ホーム</div>
+    <div class="nav-item"><span class="nav-icon">＋</span>追加</div>
+    <div class="nav-item"><span class="nav-icon">👤</span>マイページ</div>
+</nav>
+</body>
+</html>

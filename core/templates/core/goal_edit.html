@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>目標の編集</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: sans-serif; background: #f4fafc; color: #333; }
+        .container { width: 90%; max-width: 430px; margin: 0 auto; padding: 25px 0 170px; }
+        label { display: block; font-size: 13px; margin: 18px 0 6px; }
+        input[type=text], textarea { width: 100%; padding: 12px; border: 1px solid #aaa; border-radius: 10px; font-size: 15px; background: white; }
+        textarea { height: 80px; }
+        h2 { font-size: 15px; margin: 22px 0 8px; }
+
+        .step { display: flex; align-items: center; gap: 8px; border: 1px solid #aaa; border-radius: 10px; padding: 8px; margin-bottom: 10px; background: white; }
+        .step input[type=text] { border: none; padding: 4px; flex: 1; }
+        .star-btn { border: none; background: #bfe6f2; color: #3f87a3; border-radius: 8px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+        .done { font-size: 11px; color: #3f87a3; }
+
+        .footer { position: fixed; left: 0; right: 0; bottom: 70px; padding: 12px 5%; background: #f4fafc; }
+        .row { display: flex; gap: 10px; max-width: 430px; margin: 0 auto; }
+        .btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-size: 15px; cursor: pointer; text-align: center; text-decoration: none; }
+        .gray { background: #e0e0e0; color: #333; }
+        .main { background: #7cc8dc; color: #1f4a57; }
+        .red { background: #f00; color: white; }
+
+        .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); align-items: center; justify-content: center; z-index: 100; }
+        .overlay.open { display: flex; }
+        .modal { background: white; border-radius: 16px; padding: 20px; width: 85%; max-width: 340px; }
+        .modal h3 { margin: 0 0 12px; font-size: 16px; }
+        .star-pick { display: inline-block; margin: 4px; padding: 8px 12px; border: 1px solid #7cc8dc; border-radius: 8px; background: white; color: #3f87a3; cursor: pointer; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: white; border-top: 1px solid #ddd; display: flex; justify-content: space-around; align-items: center; }
+        .nav-item { text-align: center; font-size: 12px; color: #555; }
+        .nav-icon { display: block; font-size: 25px; margin-bottom: 3px; }
+    </style>
+</head>
+<body>
+<main class="container">
+<form method="post" id="edit-form">
+    {% csrf_token %}
+
+    <label>🎯 目標</label>
+    <input type="text" name="title" value="{{ goal.title }}" required>
+
+    <label>目標の説明(メモ)</label>
+    <textarea name="description">{{ goal.description }}</textarea>
+
+    <h2>👣 この目標の一歩</h2>
+    {% for step in steps %}
+    <div class="step">
+        <div style="flex:1">
+            <input type="text" name="content_{{ step.id }}" value="{{ step.content }}" required>
+            {% if step.is_completed %}<div class="done">✅ 達成日：{{ step.completed_at|date:"Y年n月j日" }}</div>{% endif %}
+        </div>
+        <input type="hidden" name="difficulty_{{ step.id }}" id="diff_{{ step.id }}" value="{{ step.difficulty }}">
+        <button type="button" class="star-btn" id="badge_{{ step.id }}" onclick="openStar({{ step.id }})">★{{ step.difficulty }}</button>
+    </div>
+    {% endfor %}
+</form>
+</main>
+
+<div class="footer">
+    <div class="row">
+        <button type="button" class="btn gray" onclick="openModal('cancel-modal')">戻る</button>
+        <button type="submit" form="edit-form" class="btn main">✏️ 変更を保存</button>
+    </div>
+</div>
+
+<!-- 難易度モーダル -->
+<div class="overlay" id="star-modal">
+    <div class="modal">
+        <h3>難易度</h3>
+        <span class="star-pick" onclick="pickStar(1)">★</span>
+        <span class="star-pick" onclick="pickStar(2)">★★</span>
+        <span class="star-pick" onclick="pickStar(3)">★★★</span>
+        <span class="star-pick" onclick="pickStar(4)">★★★★</span>
+        <span class="star-pick" onclick="pickStar(5)">★★★★★</span>
+    </div>
+</div>
+
+<!-- 編集中止モーダル -->
+<div class="overlay" id="cancel-modal">
+    <div class="modal">
+        <h3>編集を中止しますか？</h3>
+        <div class="row">
+            <button type="button" class="btn gray" onclick="closeModal('cancel-modal')">戻る</button>
+            <a href="#" class="btn red">はい</a>
+        </div>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <div class="nav-item"><span class="nav-icon">🏠</span>ホーム</div>
+    <div class="nav-item"><span class="nav-icon">＋</span>追加</div>
+    <div class="nav-item"><span class="nav-icon">👤</span>マイページ</div>
+</nav>
+
+<script>
+    let currentStep = null;   // いま★を直している一歩のID
+    function openModal(id)  { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openStar(id)   { currentStep = id; openModal('star-modal'); }
+    function pickStar(n) {
+        document.getElementById('diff_' + currentStep).value = n;
+        document.getElementById('badge_' + currentStep).textContent = '★' + n;
+        closeModal('star-modal');
+    }
+</script>
+</body>
+</html>

@@ -17,7 +17,18 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from core import views
+from django.contrib.auth import views as auth_views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('',views.home, name='home'),
+    path('goal/add/', views.goal_add, name='goal_add'),
+    path('step/add/', views.step_add, name='step_add'),
+    path('step/complete/', views.step_complete, name='step_complete'),
+    path('goal/complete/', views.goal_complete, name='goal_complete'),
+    path('goal/<int:goal_id>/edit/', views.goal_edit, name='goal_edit'),
+    path('mypage/', views.mypage, name='mypage'),
+    path('goal/<int:goal_id>/activate/', views.goal_activate, name='goal_activate'),
+    path('goal/<int:goal_id>/delete/', views.goal_delete, name='goal_delete'),
+    path('login/', auth_views.LoginView.as_view(template_name='core/login.html'), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
 ]
