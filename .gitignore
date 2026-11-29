@@ -5,3 +5,6 @@ VSCode-linux-arm64/
 venv/
 .venv/
 .env
+db.sqlite3
+__pycache__/
+*.pyc
