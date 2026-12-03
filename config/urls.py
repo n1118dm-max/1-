@@ -20,7 +20,8 @@ from core import views
 from django.contrib.auth import views as auth_views
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('',views.home, name='home'),
+    path('', views.portfolio, name='portfolio'),
+    path('home/', views.home, name='home'),
     path('goal/add/', views.goal_add, name='goal_add'),
     path('step/add/', views.step_add, name='step_add'),
     path('step/complete/', views.step_complete, name='step_complete'),
@@ -48,5 +49,4 @@ urlpatterns = [
         success_url=reverse_lazy('login')), name='password_reset_confirm'),    
     path('mypage/done/', views.mypage_done, name='mypage_done'),
     path('mypage/done/<int:goal_id>/', views.goal_done_detail, name='goal_done_detail'),
-    path('portfolio/', views.portfolio, name='portfolio'),
 ]
