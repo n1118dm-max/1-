@@ -19,7 +19,7 @@ SECRET_KEY = 'django-insecure-9$_q=bh7ch$ho7o@g3575m3r_818udc30p8^1-18pdk1fugv^i
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['1percent.pythonanywhere.com', '127.0.0.1', 'localhost']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -93,6 +93,7 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 EMAIL_USER = os.environ.get('EMAIL_HOST_USER')
 EMAIL_PASS = os.environ.get('EMAIL_HOST_PASSWORD')
