@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>1% | ポートフォリオ</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: sans-serif; background: #f4fafc; color: #333; font-size: 14px; }
+        .container { width: 90%; max-width: 520px; margin: 0 auto; padding: 40px 0 60px; }
+
+        .card { background: #fff; border: 1px solid #cfe3e8; border-radius: 20px; padding: 28px 24px; text-align: center; }
+
+        .logo-spark { font-size: 28px; }
+        h1 { font-size: 28px; margin: 4px 0 6px; }
+        .tagline { color: #777; font-size: 13px; line-height: 1.7; margin: 0 0 20px; }
+
+        .shots { display: flex; justify-content: center; gap: 12px; }
+        .shots img { width: 100px; max-width: 100%; border: 1px solid #cfe3e8; border-radius: 12px; }
+
+        .desc { font-size: 14px; line-height: 1.9; color: #555; margin-top: 20px; word-break: auto-phrase; text-wrap: pretty; }
+        .desc p { margin: 0 0 10px; }
+
+        h2 { font-size: 16px; margin: 28px 0 12px; color: #1f4a57; }
+        .docs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+        .doc-btn { display: inline-block; padding: 8px 20px; border: 1px solid #7cc8dc; border-radius: 999px; color: #3f87a3; text-decoration: none; font-size: 14px; background: #fff; }
+
+        .app-btn { display: inline-block; margin-top: 28px; padding: 12px 40px; border-radius: 999px; background: #7cc8dc; color: #1f4a57; text-decoration: none; font-size: 15px; }
+    </style>
+</head>
+<body>
+<main class="container">
+    <div class="card">
+        <div class="logo-spark">✨</div>
+        <h1>1%</h1>
+        <p class="tagline">小さな一歩の積み重ねが<br>大きな力になる</p>
+
+        <div class="shots">
+            <img src="{% static 'core/portfolio_home.png' %}" alt="ホーム画面">
+        </div>
+
+     <div class="desc">
+         <p>「1%」は、大きな目標を小さな行動に分け、一歩ずつ進めるための目標管理アプリです。</p>
+         <p>目標を最大3つまで登録し、具体的な行動や難易度を設定できます。</p>
+         <p>次に取り組む一歩をホーム画面に表示し、迷わず行動を始められるようサポートします。</p>
+         <p>達成した行動を振り返りながら、小さな成功体験を積み重ねることができます。</p>
+     </div>
+
+        <h2>資料</h2>
+        <div class="docs">
+            <a href="{% static 'core/kikakusho.pdf' %}" target="_blank" rel="noopener" class="doc-btn">企画書</a>
+            <a href="{% static 'core/gamen_sekkei.pdf' %}" target="_blank" rel="noopener" class="doc-btn">画面設計図</a>
+            <a href="{% static 'core/gamen_senni.pdf' %}" target="_blank" rel="noopener" class="doc-btn">画面遷移図</a>
+            <a href="{% static 'core/er_zu.pdf' %}" target="_blank" rel="noopener" class="doc-btn">ER図</a>
+        </div>
+
+        <a href="{% url 'login' %}" class="app-btn">アプリへ</a>
+    </div>
+</main>
+</body>
+</html>

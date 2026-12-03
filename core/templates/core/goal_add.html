@@ -1,76 +1,102 @@
-{% load static %}
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>目標登録 | 1%</title>
-    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>目標登録</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: sans-serif; background: #f4fafc; color: #333; }
+        .container { width: 90%; max-width: 400px; margin: 0 auto; padding: 30px 0 110px; }
+
+        h1 { font-size: 20px; margin: 0 0 6px; }
+        .lead { font-size: 13px; color: #666; margin: 0 0 14px; }
+
+        .hint { background: #e4f8fc; border-radius: 8px; padding: 12px; font-size: 13px; color: #555; text-align: center; line-height: 1.6; }
+
+        label { display: block; font-size: 13px; margin: 18px 0 6px; }
+        .req { color: #d33; }
+        input[type=text], textarea { width: 100%; padding: 14px; border: 1px solid #888; border-radius: 12px; font-size: 15px; background: white; font-family: inherit; }
+        textarea { height: 90px; resize: none; }
+        .hint.last { margin-top: 14px; }
+
+        .error { display: none; color: #d33; font-size: 12px; margin: 6px 0 0; }
+        .error.show { display: block; }
+        .btns { display: flex; gap: 12px; margin-top: 18px; }
+        .btn { flex: 1; padding: 13px; border: none; border-radius: 8px; font-size: 15px; text-align: center; text-decoration: none; cursor: pointer; }
+        .gray { background: #ddd; color: #333; }
+        .main { background: #7cc8dc; color: #1f4a57; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: white; border-top: 1px solid #ddd; display: flex; justify-content: space-around; align-items: center; }
+        .nav-item { text-align: center; font-size: 12px; color: #555; text-decoration: none; }
+        .nav-icon { display: block; font-size: 25px; margin-bottom: 3px; }
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-box { background: #fff; border: 1px solid #333; border-radius: 20px; padding: 28px 24px 24px; width: min(340px, 88%); text-align: center; }
+        .modal-warn { color: #d33; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
+        .modal-sub { color: #d33; font-size: 13px; line-height: 1.6; margin: 0 0 20px; }
+        .modal-ok { background: #ddd; color: #333; border: none; border-radius: 8px; padding: 10px 48px; font-size: 16px; cursor: pointer; }
+    </style>
 </head>
-
 <body>
-
-<header>
-    <div class="logo">1%</div>
-    <h1>目標を登録</h1>
-</header>
-
 <main class="container">
+    <h1>目標を教えてください</h1>
+    <p class="lead">まずは、叶えたい目標を1つ登録しましょう</p>
 
-    <form method="post" class="goal-form">
-    {% csrf_token %}    
+    <div class="hint">💡 目標は大きくても大丈夫。<br>あとで小さな一歩に分けます。</div>
 
-        <h2>目標を教えてください</h2>
+    <form method="post" id="goalForm" novalidate>
+        {% csrf_token %}
 
-        <p class="form-note">
-            まずは、叶えたい目標を1つ登録しましょう。
-        </p>
+        <label>目標名<span class="req">※</span></label>
+        <input type="text" name="title" id="titleInput" value="{{ draft.title|default:'' }}">
+        <p class="error" id="titleError">目標名を入力してください</p>
 
-        <div class="guide-message">
-            💡 目標は大きくても大丈夫。<br>
-            あとで小さな一歩に分けていきます。
+        <label>目標の説明(メモ)</label>
+        <textarea name="description">{{ draft.description|default:'' }}</textarea>
+
+        <div class="hint last">目標の背景や理由を書くと、<br>モチベーションが保ちやすくなります。</div>
+
+        <div class="btns">
+            <a href="{% url 'home' %}" class="btn gray">戻る</a>
+            <button type="submit" class="btn main">次へ</button>
         </div>
-
-        <label for="goal">目標名<span class="required">＊</span></label>
-
-        <input
-            type="text"
-            id="goal"
-            name="title"
-            placeholder="例：英語を話せるようになる"
-            required
-        >
-
-        <label for="description">目標の説明（メモ）</label>
-
-        <textarea
-            id="description"
-            name="description"
-            placeholder="例：3ヶ月後に海外旅行で使える英語を身につけたい"
-            rows="4"
-        ></textarea>
-
-        <p class="description-note">
-            目標の背景や理由を書くと、モチベーションが保ちやすくなります。
-        </p>
-
-        <div class="form-buttons">
-            <a href="/" class="back-button">戻る</a>
-
-            <button type="submit" class="complete-button">
-                次へ
-            </button>
-        </div>
-
-    </div>
-
+    </form>
 </main>
+{% if limit_reached %}
+<div class="modal-overlay">
+    <div class="modal-box">
+        <p class="modal-warn">⚠️ 目標登録は3つまでです。</p>
+        <p class="modal-sub">新しい目標を登録するには目標を1つ削除してください。</p>
+        <button type="button" class="modal-ok"
+                onclick="if (history.length > 1) { history.back(); } else { location.href='{% url 'home' %}'; }">戻る</button>
+    </div>
+</div>
+{% endif %}
 
 <nav class="bottom-nav">
-    <a href="/">⌂<span>ホーム</span></a>
-    <a href="{% url 'goal_add' %}" class="active">
-    <a href="#">♙<span>マイページ</span></a>
+    <a href="{% url 'home' %}" class="nav-item"><span class="nav-icon">🏠</span>ホーム</a>
+    <a href="#" class="nav-item"><span class="nav-icon">＋</span>追加</a>
+    <a href="{% url 'mypage' %}" class="nav-item"><span class="nav-icon">👤</span>マイページ</a>
 </nav>
 
+<script>
+    const form = document.getElementById('goalForm');
+    const titleInput = document.getElementById('titleInput');
+    const titleError = document.getElementById('titleError');
+
+    form.addEventListener('submit', function (e) {
+        if (titleInput.value.trim() === '') {
+            e.preventDefault();
+            titleError.classList.add('show');
+            titleInput.classList.add('invalid');
+            titleInput.focus();
+        }
+    });
+
+    titleInput.addEventListener('input', function () {
+        titleError.classList.remove('show');
+        titleInput.classList.remove('invalid');
+    });
+</script>
 </body>
 </html>

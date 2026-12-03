@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>達成した目標</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: sans-serif; background: #f4fafc; color: #333; }
+        .container { width: 90%; max-width: 430px; margin: 0 auto; padding: 24px 0 110px; }
+
+        .label { font-size: 14px; color: #555; }
+        .title { font-size: 20px; font-weight: bold; margin: 6px 0 2px; word-break: break-all; }
+        .date { font-size: 12px; color: #555; }
+
+        .desc { background: #e4f8fc; border-radius: 8px; padding: 10px 12px; margin-top: 16px; font-size: 13px; color: #555; }
+        .desc-label { font-size: 13px; margin-bottom: 2px; }
+        .desc-text { white-space: pre-wrap; }
+
+        h2 { font-size: 15px; margin: 22px 0 6px; }
+        .step { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; }
+        .step-name { font-size: 15px; word-break: break-all; }
+        .step-date { font-size: 12px; color: #555; margin-top: 2px; }
+        .stars { background: #7fdcec; color: #fff; border-radius: 6px; padding: 4px 10px; font-size: 13px; white-space: nowrap; letter-spacing: 1px; }
+
+        .memo { background: #fff; border: 1px solid #888; border-radius: 8px; padding: 12px; font-size: 14px; color: #555; min-height: 70px; white-space: pre-wrap; }
+
+        .back-btn { display: block; width: 60%; margin: 28px auto 0; padding: 12px; background: #ddd; color: #333; text-align: center; border-radius: 8px; text-decoration: none; font-size: 15px; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: white; border-top: 1px solid #ddd; display: flex; justify-content: space-around; align-items: center; }
+        .nav-item { text-align: center; font-size: 12px; color: #555; text-decoration: none; }
+        .nav-icon { display: block; font-size: 25px; margin-bottom: 3px; }
+    </style>
+</head>
+<body>
+<main class="container">
+    <div class="label">🏆 達成した目標</div>
+    <div class="title">{{ goal.title }}</div>
+    <div class="date">達成日：{{ goal.completed_at|date:"Y年n月j日" }}</div>
+
+    {% if goal.description %}
+    <div class="desc">
+        <div class="desc-label">📝 目標の説明</div>
+        <div class="desc-text">{{ goal.description }}</div>
+    </div>
+    {% endif %}
+
+    <h2>👣 積み重ねた一歩</h2>
+    {% for s in steps %}
+    <div class="step">
+        <div>
+            <div class="step-name">{{ s.content }}</div>
+            {% if s.completed_at %}
+            <div class="step-date">✅ 達成日：{{ s.completed_at|date:"Y年n月j日" }}</div>
+            {% endif %}
+        </div>
+        <span class="stars">{{ s.stars }}</span>
+    </div>
+    {% endfor %}
+
+    {% if goal.memo %}
+    <h2>✏️ 振り返りメモ</h2>
+    <div class="memo">{{ goal.memo }}</div>
+    {% endif %}
+
+    <a href="{% url 'mypage_done' %}" class="back-btn">戻る</a>
+</main>
+
+<nav class="bottom-nav">
+    <a href="{% url 'home' %}" class="nav-item"><span class="nav-icon">🏠</span>ホーム</a>
+    <a href="{% url 'goal_add' %}" class="nav-item"><span class="nav-icon">＋</span>追加</a>
+    <a href="{% url 'mypage' %}" class="nav-item"><span class="nav-icon">👤</span>マイページ</a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>アカウント登録</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: sans-serif; background: #f4fafc; color: #333; }
+        .container { width: 90%; max-width: 380px; margin: 0 auto; padding: 36px 0; text-align: center; }
+
+        .spark { font-size: 22px; }
+        .logo { font-size: 32px; font-weight: bold; margin: 0; }
+        h1 { font-size: 20px; font-weight: normal; margin: 18px 0 8px; }
+
+        label { display: block; font-size: 15px; text-align: left; margin: 16px 0 6px; }
+        input { width: 100%; padding: 12px; border: 1px solid #888; border-radius: 6px; font-size: 15px; background: white; }
+
+        .rule { font-size: 11px; color: #666; text-align: left; margin-top: 4px; }
+        .error { color: #d33; font-size: 12px; text-align: left; margin-top: 4px; }
+
+        .btn { width: 60%; margin: 26px auto 16px; display: block; padding: 12px; border: none; border-radius: 8px; background: #7cc8dc; color: #1f4a57; font-size: 16px; cursor: pointer; }
+        .link { display: block; font-size: 13px; color: #1a5fb4; }
+    </style>
+</head>
+<body>
+<main class="container">
+    <div class="spark">✨</div>
+    <p class="logo">1 %</p>
+    <h1>アカウント登録</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>ユーザーネーム</label>
+        <input type="text" name="username" value="{{ username }}" autocomplete="off">
+        {% if errors.username %}<div class="error">{{ errors.username }}</div>{% endif %}
+
+        <label>メールアドレス</label>
+        <input type="email" name="email" value="{{ email }}" autocomplete="off">
+        {% if errors.email %}<div class="error">{{ errors.email }}</div>{% endif %}
+
+        <label>パスワード</label>
+        <input type="password" name="password" autocomplete="new-password" autocomplete="new-password">
+        <div class="rule">※半角英数字を含む8文字以上</div>
+        {% if errors.password %}<div class="error">{{ errors.password }}</div>{% endif %}
+
+        <label>パスワード再入力</label>
+        <input type="password" name="password2">
+        {% if errors.password2 %}<div class="error">{{ errors.password2 }}</div>{% endif %}
+
+        <button type="submit" class="btn">新規登録</button>
+    </form>
+
+    <a href="{% url 'login' %}" class="link">ログイン画面へ</a>
+</main>
+</body>
+</html>

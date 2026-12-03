@@ -7,45 +7,57 @@
     <title>達成しました！</title>
     <style>
         * { box-sizing: border-box; }
-        body { margin: 0; font-family: sans-serif; background: #f4fafc; color: #333; }
+        body { margin: 0; font-family: sans-serif; background: #f4fafc; color: #333; font-size: 14px; }
         .container { width: 90%; max-width: 430px; margin: 0 auto; padding: 30px 0 100px; }
 
         .hero { text-align: center; }
-        .hero-icon { font-size: 44px; }
-        .hero h1 { font-size: 24px; margin: 8px 0 4px; }
-        .hero p { color: #777; font-size: 14px; margin: 0 0 18px; }
+        .hero-icon { font-size: 36px; }
+        .hero h1 { font-size: 20px; margin: 8px 0 4px; }
+        .hero p { color: #777; font-size: 13px; margin: 0 0 18px; }
 
-        /* 目標（▼で開く） */
         details { background: #d9eef5; border-radius: 12px; padding: 12px 14px; }
-        summary { font-weight: bold; cursor: pointer; text-align: center; list-style: none; }
+        summary { font-weight: bold; cursor: pointer; text-align: center; list-style: none; font-size: 15px; }
         summary::-webkit-details-marker { display: none; }
         .done-date { font-size: 12px; color: #3f87a3; text-align: center; margin-top: 4px; }
         .goal-desc { font-size: 13px; color: #555; margin: 10px 0 0; }
 
-        h2 { font-size: 15px; margin: 24px 0 8px; }
+        h2 { font-size: 14px; margin: 24px 0 8px; }
 
-        /* 積み重ねた一歩 */
         .done-step { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
         .done-step small { display: block; color: #3f87a3; font-size: 12px; }
-        .star { background: #bfe6f2; color: #3f87a3; border-radius: 8px; padding: 4px 12px; font-size: 13px; }
+                .star { background: #7fdcec; color: #fff; border-radius: 8px; padding: 4px 12px; font-size: 12px; white-space: nowrap; }
 
-        /* メモ */
-        textarea { width: 100%; height: 90px; padding: 10px; border: 1px solid #ccc; border-radius: 10px; font-size: 14px; }
+        textarea { width: 100%; height: 90px; padding: 10px; border: 1px solid #ccc; border-radius: 10px; font-size: 13px; }
         .save-btn { width: 100%; margin-top: 10px; padding: 12px; border: none; border-radius: 10px;
-                    background: #7cc8dc; color: #1f4a57; font-size: 15px; cursor: pointer; }
-        .saved { background: #bfe6f2; color: #1f4a57; border-radius: 10px; padding: 10px; margin-top: 10px; text-align: center; font-size: 14px; }
+                    background: #7cc8dc; color: #1f4a57; font-size: 14px; cursor: pointer; }
+        .saved { background: #bfe6f2; color: #1f4a57; border-radius: 10px; padding: 10px; margin-top: 10px; text-align: center; font-size: 13px; }
 
-        /* 他の目標 */
         .other-goal { display: block; border: 1px solid #333; border-radius: 10px; padding: 10px; margin-bottom: 10px;
                       text-align: center; color: #333; text-decoration: none; background: white; }
         .other-goal small { display: block; color: #777; font-size: 12px; }
-        .add-goal { display: block; border: 1px solid #7cc8dc; border-radius: 10px; padding: 12px;
-                    text-align: center; color: #3f87a3; text-decoration: none; background: white; }
+        .add-goal { display: block; border: 1px solid #7cc8dc; border-radius: 10px; padding: 12px; margin-top: 14px;
+                    text-align: center; color: #3f87a3; text-decoration: none; background: white; font-size: 14px; }
 
         .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: white;
                       border-top: 1px solid #ddd; display: flex; justify-content: space-around; align-items: center; }
-        .nav-item { text-align: center; font-size: 12px; color: #555; }
+        .nav-item { text-align: center; font-size: 12px; color: #555; text-decoration: none; }
         .nav-icon { display: block; font-size: 25px; margin-bottom: 3px; }
+        .saved { background: #bfe6f2; color: #1f4a57; border-radius: 10px; padding: 10px; text-align: center; font-size: 13px; }
+
+        .pick-label { font-weight: bold; margin: 24px 0 10px; font-size: 14px; }
+        .pick-card { display: block; width: 100%; background: #fff; border: 1px solid #888; border-radius: 12px; padding: 12px; margin-bottom: 10px; text-align: center; cursor: pointer; font-family: inherit; color: #333; }
+        .pick-title { font-size: 14px; }
+        .pick-progress { font-size: 12px; color: #666; margin-top: 4px; }
+
+        .pick-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); align-items: center; justify-content: center; z-index: 1000; }
+        .pick-overlay.open { display: flex; }
+        .pick-modal { background: #fff; border: 1px solid #333; border-radius: 20px; padding: 24px 20px 20px; width: min(340px, 88%); text-align: center; }
+        .pick-modal-title { font-size: 15px; margin: 0 0 6px; }
+        .pick-modal-sub { font-size: 12px; color: #666; margin: 0 0 16px; line-height: 1.6; }
+        .pick-row { display: flex; gap: 10px; }
+        .pick-btn { flex: 1; padding: 10px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+        .pick-btn.gray { background: #ddd; color: #333; }
+        .pick-btn.main { background: #7cc8dc; color: #1f4a57; }
     </style>
 </head>
 <body>
@@ -70,33 +82,64 @@
             {{ step.content }}
             <small>✅ 達成日：{{ step.completed_at|date:"Y年n月j日" }}</small>
         </div>
-        <span class="star">★{{ step.difficulty }}</span>
+        <span class="star">{% for i in "12345"|slice:step.difficulty %}★{% endfor %}</span>
     </div>
     {% endfor %}
 
-    <h2>✏️ 振り返りメモ</h2>
-    <form method="post">
-        {% csrf_token %}
-        <textarea name="memo" placeholder="目標について、感じたことや工夫したことなど…">{{ goal.memo|default:"" }}</textarea>
-        {% if saved %}
-            <div class="saved">✔ 保存しました！</div>
-        {% else %}
-            <button type="submit" class="save-btn">📝 メモを保存</button>
-        {% endif %}
-    </form>
+<h2>✏️ 振り返りメモ</h2>                                         
+<form method="post">                                            
+    {% csrf_token %}
+    <textarea name="memo" placeholder="目標について、感じたことや工夫したことなど…">{{ goal.memo }}</textarea>
+    {% if saved %}
+        <div class="saved">✔ 保存しました！</div>
+    {% else %}
+        <button type="submit" class="save-btn">📝 メモを保存</button>
+    {% endif %}
+</form>                                                          
 
-    <h2>📌 他の進行中の目標を選択</h2>
-    {% for g in other_goals %}
-        <a href="#" class="other-goal">{{ g.title }}<small>進捗中</small></a>
-    {% endfor %}
-    <a href="#" class="add-goal">＋新しい目標を追加</a>
+
+    {% if other_goals %}
+<h2>📌 他の進行中の目標を選択</h2>
+{% for g in other_goals %}
+<button type="button" class="pick-card"
+        onclick="openPick('{% url 'goal_activate' g.id %}')">
+    <div class="pick-title">{{ g.title }}</div>
+    <div class="pick-progress">{{ g.step_done }}/{{ g.step_total }}進捗中</div>
+</button>
+{% endfor %}
+{% endif %}
+<a href="{% url 'goal_add' %}" class="add-goal">+新しい目標を追加</a>
 
 </main>
+<div class="pick-overlay" id="pickModal">
+    <div class="pick-modal">
+        <p class="pick-modal-title">この目標を進行中にしますか？</p>
+        <p class="pick-modal-sub">ホーム画面に表示して一歩ずつ取り組めるようになります。</p>
+        <form method="post" id="pickForm">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="home">
+            <div class="pick-row">
+                <button type="button" class="pick-btn gray" onclick="closePick()">戻る</button>
+                <button type="submit" class="pick-btn main">はい</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openPick(url) {
+        document.getElementById('pickForm').action = url;
+        document.getElementById('pickModal').classList.add('open');
+    }
+    function closePick() {
+        document.getElementById('pickModal').classList.remove('open');
+    }
+</script>
 
 <nav class="bottom-nav">
-    <div class="nav-item"><span class="nav-icon">🏠</span>ホーム</div>
-    <div class="nav-item"><span class="nav-icon">＋</span>追加</div>
-    <div class="nav-item"><span class="nav-icon">👤</span>マイページ</div>
+    <a href="{% url 'home' %}" class="nav-item"><span class="nav-icon">🏠</span>ホーム</a>
+    <a href="{% url 'goal_add' %}" class="nav-item"><span class="nav-icon">＋</span>追加</a>
+    <a href="{% url 'mypage' %}" class="nav-item"><span class="nav-icon">👤</span>マイページ</a>
 </nav>
 </body>
 </html>

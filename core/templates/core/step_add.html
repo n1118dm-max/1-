@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>一歩に分けましょう</title>
 <style>
-  /* ===== 見た目の設定（色はここで変えられるよ） ===== */
   :root { --main:#7fdcec; --soft:#e4f8fc; --text:#2b3a42; --sub:#6b7c85; --bg:#f6fbfc; --err:#d94f4f; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:var(--bg); color:var(--text); }
-  .screen { max-width:420px; margin:0 auto; padding:20px 16px 110px; }
+  .screen { max-width:420px; margin:0 auto; padding:20px 16px 190px; }
   h1 { font-size:22px; margin:8px 0 4px; }
   .sub { color:var(--sub); font-size:13px; margin:0 0 14px; }
   .goal { background:var(--soft); border-radius:14px; padding:12px 14px; margin-bottom:12px; }
@@ -19,21 +18,18 @@
   label.title { font-size:13px; display:block; margin:12px 0 6px; }
   .req { color:var(--err); }
 
-  /* 登録した一歩のカード */
   .step { display:flex; align-items:center; gap:8px; background:#fff; border:1.5px solid var(--main); border-radius:12px; padding:10px; margin-bottom:8px; }
   .step .name { flex:1; font-size:14px; word-break:break-all; }
   .stars { background:var(--main); color:#fff; border-radius:6px; padding:2px 8px; font-size:12px; white-space:nowrap; }
   .icon-btn { border:none; background:none; cursor:pointer; font-size:14px; color:var(--sub); padding:4px; }
 
-  /* ＋一歩を追加（点線ボタン） */
   .add-open { width:100%; border:2px dashed var(--main); background:none; color:#2a8fa3; border-radius:12px; padding:12px; font-size:14px; cursor:pointer; margin-top:4px; }
 
-  /* 入力パネル（ぱかっと開く部分） */
   .panel { display:none; background:#fff; border:1.5px solid var(--main); border-radius:16px; padding:14px; margin-top:10px; }
   .panel.open { display:block; }
   .panel input[type=text] { width:100%; padding:10px; border:1.5px solid #cfe3e8; border-radius:10px; font-size:14px; }
   .star-row { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px; }
-  .star-pick { border:1.5px solid var(--main); background:#fff; color:#2a8fa3; border-radius:8px; padding:6px 10px; cursor:pointer; font-size:13px; }
+  .star-pick { border:1.5px solid var(--main); background:#fff; color:var(--main); border-radius:8px; padding:6px 10px; cursor:pointer; font-size:13px; }
   .star-pick.on { background:var(--main); color:#fff; }
   .row { display:flex; gap:8px; }
   .btn { flex:1; border:none; border-radius:10px; padding:10px; font-size:14px; cursor:pointer; }
@@ -42,25 +38,36 @@
 
   .error { color:var(--err); font-size:12px; min-height:16px; margin:4px 0 0; }
 
-  /* 下に固定のボタン */
-  .footer { position:fixed; left:0; right:0; bottom:0; background:var(--bg); padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px)); border-top:1px solid #dcebef; }
+  .footer { position:fixed; left:0; right:0; bottom:70px; background:var(--bg); padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px)); border-top:1px solid #dcebef; }
   .footer .row { max-width:420px; margin:0 auto; }
 
-  /* 難易度モーダル */
   .overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); align-items:center; justify-content:center; padding:20px; }
   .overlay.open { display:flex; }
   .modal { background:#fff; border-radius:20px; padding:20px; max-width:360px; width:100%; }
   .modal h2 { font-size:16px; text-align:center; margin:0 0 12px; }
   .modal p { font-size:13px; margin:8px 0; }
   .modal p span { color:var(--sub); display:block; font-size:12px; }
+  .lv-row { display:flex; align-items:center; gap:12px; margin:10px 0; }
+  .lv-badge-wrap { width:84px; flex:none; display:flex; justify-content:center; }
+  .lv-text { font-size:13px; }
+  .lv-text span { color:var(--sub); display:block; font-size:12px; }
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: #fff; border-top: 1px solid #ddd; display: flex; justify-content: space-around; align-items: center; z-index: 5; }
+  .nav-item { text-align: center; font-size: 12px; color: #555; text-decoration: none; }
+  .nav-icon { display: block; font-size: 25px; margin-bottom: 3px; }
 </style>
 </head>
+<nav class="bottom-nav">
+    <a href="{% url 'home' %}" class="nav-item"><span class="nav-icon">🏠</span>ホーム</a>
+    <a href="{% url 'goal_add' %}" class="nav-item"><span class="nav-icon">＋</span>追加</a>
+    <a href="{% url 'mypage' %}" class="nav-item"><span class="nav-icon">👤</span>マイページ</a>
+</nav>
 <body>
+
 <div class="screen">
   <h1>一歩に分けましょう</h1>
   <p class="sub">目標を小さな一歩に細分化します</p>
 
-  <div class="goal">📌 あなたの目標<br><strong>英語を話せるようになる</strong></div>
+  <div class="goal">📌 あなたの目標<br><strong>{{ goal.title }}</strong></div>
 
   <p class="hint">
     <button class="info-btn" id="info-btn" type="button" aria-label="難易度の説明">i</button>
@@ -72,10 +79,9 @@
 
   <button class="add-open" id="open-btn" type="button">＋一歩を追加</button>
 
-  <!-- ここが「ぱかっと開く」入力パネル -->
   <div class="panel" id="panel">
     <label class="title" style="margin-top:0">一歩の内容を入力してください</label>
-    <input type="text" id="step-input" placeholder="テキストを5分読む">
+    <input type="text" id="step-input">
     <label class="title">難易度を選択してください</label>
     <div class="star-row" id="star-row"></div>
     <p class="error" id="panel-error"></p>
@@ -89,32 +95,49 @@
 
 <div class="footer">
   <div class="row">
-    <button class="btn gray" type="button">戻る</button>
+    <button class="btn gray" type="button" onclick="location.href='{% url 'goal_add' %}?back=1'">戻る</button>
     <button class="btn main" id="submit-btn" type="button">登録する</button>
   </div>
 </div>
 
-<!-- 難易度モーダル -->
 <div class="overlay" id="overlay">
   <div class="modal">
     <h2>難易度について</h2>
-    <p>★1：とても簡単<span>すぐに出来る、小さな一歩</span></p>
-    <p>★2：簡単<span>少し意識すればできそう</span></p>
-    <p>★3：普通<span>ちょうどいい挑戦</span></p>
-    <p>★4：少し難しい<span>少し頑張りが必要</span></p>
-    <p>★5：難しい<span>少し勇気や時間が必要な一歩</span></p>
+    <div class="lv-row">
+      <div class="lv-badge-wrap"><span class="stars">★</span></div>
+      <div class="lv-text">★1：とても簡単<span>すぐに出来る、小さな一歩</span></div>
+    </div>
+    <div class="lv-row">
+      <div class="lv-badge-wrap"><span class="stars">★★</span></div>
+      <div class="lv-text">★2：簡単<span>少し意識すればできそう</span></div>
+    </div>
+    <div class="lv-row">
+      <div class="lv-badge-wrap"><span class="stars">★★★</span></div>
+      <div class="lv-text">★3：普通<span>ちょうどいい挑戦</span></div>
+    </div>
+    <div class="lv-row">
+      <div class="lv-badge-wrap"><span class="stars">★★★★</span></div>
+      <div class="lv-text">★4：少し難しい<span>少し頑張りが必要</span></div>
+    </div>
+    <div class="lv-row">
+      <div class="lv-badge-wrap"><span class="stars">★★★★★</span></div>
+      <div class="lv-text">★5：難しい<span>少し勇気や時間が必要な一歩</span></div>
+    </div>
     <button class="btn gray" id="close-btn" type="button" style="width:100%;margin-top:8px">閉じる</button>
   </div>
 </div>
 
+<form method="post" id="submit-form">
+  {% csrf_token %}
+  <input type="hidden" name="steps_json" id="steps-json">
+</form>
+
 <script>
-  // ===== ① データを入れておく「箱」 =====
-  let steps = [];        // 登録した一歩が入る
-  let level = 0;         // いま選んでる★の数（0 = まだ選んでない）
+  let steps = [];       
+  let level = 0;     
 
   const $ = (id) => document.getElementById(id);
 
-  // ===== ② ★ボタンを5個つくる =====
   for (let i = 1; i <= 5; i++) {
     const b = document.createElement("button");
     b.type = "button";
@@ -129,45 +152,35 @@
     });
   }
 
-  // ===== ③ リストを描き直す（steps の中身をそのまま画面に出す） =====
-  function render() {
-    const list = $("step-list");
-    list.innerHTML = "";
-    steps.forEach((s, i) => {
-      const el = document.createElement("div");
-      el.className = "step";
-      el.innerHTML = `
-        <span class="name"></span>
-        <span class="stars">${"★".repeat(s.level)}</span>
-        <button class="icon-btn" type="button" aria-label="上へ">▲</button>
-        <button class="icon-btn" type="button" aria-label="下へ">▼</button>
-        <button class="icon-btn" type="button" aria-label="削除">✕</button>`;
-      el.querySelector(".name").textContent = `${i + 1}. ${s.text}`;
-      const [up, down, del] = el.querySelectorAll(".icon-btn");
-      up.onclick   = () => move(i, -1);
-      down.onclick = () => move(i, +1);
-      del.onclick  = () => { steps.splice(i, 1); render(); };
-      list.appendChild(el);
-    });
-  }
+function render() {
+  const list = $("step-list");
+  list.innerHTML = "";
 
-  // 並べ替え：となりの子と入れ替える
-  function move(i, dir) {
-    const j = i + dir;
-    if (j < 0 || j >= steps.length) return;
-    [steps[i], steps[j]] = [steps[j], steps[i]];
-    render();
-  }
+  const sorted = [...steps].sort((a, b) => a.level - b.level);
+  sorted.forEach((s, i) => {
+    const el = document.createElement("div");
+    el.className = "step";
+    el.innerHTML = `
+      <span class="name"></span>
+      <span class="stars">${"★".repeat(s.level)}</span>
+      <button class="icon-btn" type="button" aria-label="削除">✕</button>`;
+    el.querySelector(".name").textContent = `${i + 1}. ${s.text}`;
+    el.querySelector(".icon-btn").onclick = () => {
+      steps.splice(steps.indexOf(s), 1);
+      render();
+    };
+    list.appendChild(el);
+  });
+}
 
-  // ===== ④ ボタンを押したときの動き =====
   $("open-btn").onclick = () => { $("panel").classList.add("open"); $("step-input").focus(); };
   $("cancel-btn").onclick = () => closePanel();
 
   $("add-btn").onclick = () => {
     const text = $("step-input").value.trim();
-    if (!text)       { $("panel-error").textContent = "一歩の内容を入力してね"; return; }
-    if (level === 0) { $("panel-error").textContent = "難易度の★を選んでね"; return; }
-    steps.unshift({ text, level });   // unshift = 一番上に追加
+    if (!text)       { $("panel-error").textContent = "一歩の内容を入力してください"; return; }
+    if (level === 0) { $("panel-error").textContent = "難易度の★を選択してください"; return; }
+    steps.push({ text, level }); 
     $("main-error").textContent = "";
     closePanel();
     render();
@@ -181,11 +194,11 @@
   }
 
   $("submit-btn").onclick = () => {
-    if (steps.length === 0) { $("main-error").textContent = "一歩を1つ以上登録してね"; return; }
-    alert("登録できたよ！（ここでDjangoに送る予定）");
+    if (steps.length === 0) { $("main-error").textContent = "一歩を1つ以上登録してください"; return; }
+    $("steps-json").value = JSON.stringify(steps);
+    $("submit-form").submit();
   };
 
-  // モーダルの開け閉め
   $("info-btn").onclick  = () => $("overlay").classList.add("open");
   $("close-btn").onclick = () => $("overlay").classList.remove("open");
 </script>

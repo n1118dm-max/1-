@@ -1,0 +1,76 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>目標登録 | 1%</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">1%</div>
+    <h1>目標を登録</h1>
+</header>
+
+<main class="container">
+
+    <form method="post" class="goal-form">
+    {% csrf_token %}    
+
+        <h2>目標を教えてください</h2>
+
+        <p class="form-note">
+            まずは、叶えたい目標を1つ登録しましょう。
+        </p>
+
+        <div class="guide-message">
+            💡 目標は大きくても大丈夫。<br>
+            あとで小さな一歩に分けていきます。
+        </div>
+
+        <label for="goal">目標名<span class="required">＊</span></label>
+
+        <input
+            type="text"
+            id="goal"
+            name="title"
+            placeholder="例：英語を話せるようになる"
+            required
+        >
+
+        <label for="description">目標の説明（メモ）</label>
+
+        <textarea
+            id="description"
+            name="description"
+            placeholder="例：3ヶ月後に海外旅行で使える英語を身につけたい"
+            rows="4"
+        ></textarea>
+
+        <p class="description-note">
+            目標の背景や理由を書くと、モチベーションが保ちやすくなります。
+        </p>
+
+        <div class="form-buttons">
+            <a href="/" class="back-button">戻る</a>
+
+            <button type="submit" class="complete-button">
+                次へ
+            </button>
+        </div>
+
+    </div>
+
+</main>
+
+<nav class="bottom-nav">
+    <a href="/">⌂<span>ホーム</span></a>
+    <a href="{% url 'goal_add' %}" class="active">
+    <a href="#">♙<span>マイページ</span></a>
+</nav>
+
+</body>
+</html>

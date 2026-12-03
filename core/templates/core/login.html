@@ -42,8 +42,8 @@
         <button type="submit" class="btn">ログイン</button>
     </form>
 
-    <a href="#" class="link">アカウント登録はこちら</a>
-    <a href="#" class="link">パスワードを忘れた方はこちら</a>
+    <a href="{% url 'register' %}"class="link">アカウント登録はこちら</a>
+    <a href="{% url 'password_reset' %}" class="link">パスワードを忘れた方はこちら</a>
 
     <div class="footer">🌱 小さな一歩を毎日の習慣に</div>
 </main>

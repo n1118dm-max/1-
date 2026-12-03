@@ -15,7 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, reverse_lazy
 from core import views
 from django.contrib.auth import views as auth_views
 urlpatterns = [
@@ -29,6 +29,24 @@ urlpatterns = [
     path('mypage/', views.mypage, name='mypage'),
     path('goal/<int:goal_id>/activate/', views.goal_activate, name='goal_activate'),
     path('goal/<int:goal_id>/delete/', views.goal_delete, name='goal_delete'),
-    path('login/', auth_views.LoginView.as_view(template_name='core/login.html'), name='login'),
+    path('login/', views.login_view, name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('register/', views.register_view, name='register'),
+    path('mypage/settings/', views.mypage_settings, name='mypage_settings'),
+    path('mypage/username/', views.change_username, name='change_username'),
+    path('mypage/email/', views.change_email, name='change_email'),
+    path('mypage/password/', views.change_password, name='change_password'),
+    path('password-reset/', auth_views.PasswordResetView.as_view(
+        template_name='core/password_reset.html',
+        email_template_name='core/password_reset_email.html',
+        subject_template_name='core/password_reset_subject.txt',
+        success_url='/password-reset/?sent=1'), name='password_reset'),
+    path('password-reset/done/', auth_views.PasswordResetDoneView.as_view(
+        template_name='core/password_reset_done.html'), name='password_reset_done'),
+    path('reset/<uidb64>/<token>/', auth_views.PasswordResetConfirmView.as_view(
+        template_name='core/password_reset_confirm.html',
+        success_url=reverse_lazy('login')), name='password_reset_confirm'),    
+    path('mypage/done/', views.mypage_done, name='mypage_done'),
+    path('mypage/done/<int:goal_id>/', views.goal_done_detail, name='goal_done_detail'),
+    path('portfolio/', views.portfolio, name='portfolio'),
 ]

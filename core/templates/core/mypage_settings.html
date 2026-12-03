@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>設定</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: sans-serif; background: #f4fafc; color: #333; }
+        .container { width: 90%; max-width: 430px; margin: 0 auto; padding: 0 0 100px; }
+
+        .tabs { display: flex; background: white; border-bottom: 1px solid #ddd; }
+        .tab { flex: 1; text-align: center; padding: 14px 0; color: #555; text-decoration: none; font-size: 15px; }
+        .tab.now { color: #1f4a57; font-weight: bold; border-bottom: 3px solid #7cc8dc; }
+
+        .section { font-size: 14px; color: #555; margin: 24px 0 8px; }
+        .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #ccc; }
+        .label { font-size: 13px; color: #555; margin-top: 16px; }
+        .value { font-size: 16px; }
+        .change { background: #7cc8dc; color: #1f4a57; text-decoration: none; padding: 6px 16px; border-radius: 4px; font-size: 13px; }
+
+        .logout { display: block; width: 70%; margin: 36px auto 0; padding: 12px; border: none; border-radius: 8px; background: #f00; color: white; font-size: 16px; cursor: pointer; }
+
+        .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); align-items: center; justify-content: center; z-index: 100; }
+        .overlay.open { display: flex; }
+        .modal { background: white; border-radius: 16px; padding: 20px; width: 85%; max-width: 340px; }
+        .modal h3 { margin: 0 0 16px; font-size: 18px; }
+        .btns { display: flex; gap: 10px; }
+        .btn { flex: 1; padding: 10px; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+        .gray { background: #ddd; color: #333; }
+        .red { background: #f00; color: white; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 70px; background: white; border-top: 1px solid #ddd; display: flex; justify-content: space-around; align-items: center; }
+        .nav-item { text-align: center; font-size: 12px; color: #555; text-decoration: none; }
+        .nav-icon { display: block; font-size: 25px; margin-bottom: 3px; }
+        .toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d6eef5;
+            color: #1f4a57;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 1000;
+            animation: toast-fade 3s forwards;
+        }
+        @keyframes toast-fade {
+            0%   { opacity: 0; }
+            10%  { opacity: 1; }
+            80%  { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+    </style>
+
+</head>
+<body>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="toast">✅ {{ message }}</div>
+    {% endfor %}
+{% endif %}    
+
+<div class="tabs">
+    <a href="{% url 'mypage' %}" class="tab">進行中</a>
+    <a href="{% url 'mypage_done' %}" class="tab">達成</a>
+    <a href="{% url 'mypage_settings' %}" class="tab now">設定</a>
+</div>
+
+<main class="container">
+    <div class="section">🔧 ユーザー情報</div>
+
+    <div class="label">👤 ユーザー名</div>
+    <div class="row">
+        <span class="value">{{ user.username }}</span>
+        <a href="{% url 'change_username' %}" class="change">変更</a>
+    </div>
+
+    <div class="label">✉️ メールアドレス</div>
+    <div class="row">
+        <span class="value">{{ user.email }}</span>
+        <a href="{% url 'change_email' %}" class="change">変更</a>
+    </div>
+
+    <div class="label">🔑 パスワード</div>
+    <div class="row">
+        <span class="value">●●●●●●●●</span>
+        <a href="{% url 'change_password' %}" class="change">変更</a>
+    </div>
+
+    <button type="button" class="logout" onclick="openLogout()">🚪 ログアウト</button>
+</main>
+
+<div class="overlay" id="logout-modal">
+    <div class="modal">
+        <h3>ログアウトしますか？</h3>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <div class="btns">
+                <button type="button" class="btn gray" onclick="closeLogout()">戻る</button>
+                <button type="submit" class="btn red">はい</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <a href="{% url 'home' %}" class="nav-item"><span class="nav-icon">🏠</span>ホーム</a>
+    <a href="#" class="nav-item"><span class="nav-icon">＋</span>追加</a>
+    <a href="{% url 'mypage' %}" class="nav-item"><span class="nav-icon">👤</span>マイページ</a>
+</nav>
+
+<script>
+    function openLogout()  { document.getElementById('logout-modal').classList.add('open'); }
+    function closeLogout() { document.getElementById('logout-modal').classList.remove('open'); }
+</script>
+</body>
+</html>

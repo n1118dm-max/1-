@@ -58,14 +58,12 @@ main {
     font-size: 25px;
     margin-bottom: 3px;
 }
-/* ホーム画面 */
 .container {
     width: 90%;
     max-width: 430px;
     margin: 30px auto 100px;
     text-align: center;
 }
-/* ホーム画面 */
 
 header {
     text-align: center;

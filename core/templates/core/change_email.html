@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>メールアドレスの変更</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: sans-serif; background: #f4fafc; color: #333; }
+        .container { width: 90%; max-width: 380px; margin: 0 auto; padding: 50px 0 100px; }
+        h1 { font-size: 20px; font-weight: normal; margin: 0 0 24px; }
+        label { display: block; font-size: 14px; color: #555; margin: 16px 0 6px; }
+        input { width: 100%; padding: 12px; border: 1px solid #888; border-radius: 4px; font-size: 15px; background: white; }
+        input[readonly] { background: #eef3f5; color: #666; }
+        .error { color: #d33; font-size: 12px; margin-top: 4px; }
+        .btns { display: flex; gap: 12px; margin-top: 36px; }
+        .btn { flex: 1; padding: 12px; border: none; border-radius: 8px; font-size: 15px; text-align: center; text-decoration: none; cursor: pointer; }
+        .gray { background: #ddd; color: #333; }
+        .main { background: #7cc8dc; color: #1f4a57; }
+    </style>
+</head>
+<body>
+<main class="container">
+    <h1>👤 ✉️メールアドレスの変更</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>登録中のメールアドレス</label>
+        <input type="text" value="{{ user.email }}" readonly>
+
+        <label>新しいメールアドレス</label>
+        <input type="email" name="new_email">
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+        <div class="btns">
+            <a href="{% url 'mypage_settings' %}" class="btn gray">戻る</a>
+            <button type="submit" class="btn main">変更</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>
